@@ -1,4 +1,4 @@
-/* pages/ai/chat.wxss - AI对线页样式 */
+/* pages/ai/chat.wxss - 预设场景对线页样式 */
 
 /* 未测评提示 */
 .no-result {

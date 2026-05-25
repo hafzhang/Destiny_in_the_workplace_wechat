@@ -1,4 +1,4 @@
-// pages/ai/chat.js - AI模拟对线
+// pages/ai/chat.js - 预设场景对线
 var scenariosData = require('../../data/scenarios.js')
 var rolesData = require('../../data/roles.js')
 

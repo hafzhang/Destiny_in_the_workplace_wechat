@@ -79,9 +79,10 @@
       <view class="quick-icon-wrap">
         <text class="quick-icon">策</text>
       </view>
-      <text class="quick-name">AI对线</text>
-      <text class="quick-desc">智能职场问答</text>
+      <text class="quick-name">场景对线</text>
+      <text class="quick-desc">预设职场情景演练</text>
     </view>
+
   </view>
 
 </view>

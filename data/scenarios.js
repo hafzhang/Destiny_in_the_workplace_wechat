@@ -1,4 +1,4 @@
-// data/scenarios.js - AI模拟对线场景与预设回复库
+// data/scenarios.js - 预设场景对线场景与预设回复库
 
 var scenarios = [
   {
