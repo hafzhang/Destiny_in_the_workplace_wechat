@@ -1,0 +1,33 @@
+<view class="container toolbox-container">
+  <view class="page-title">天命工具箱</view>
+  <view class="page-subtitle">职场趣味小工具</view>
+
+  <view class="tool-grid">
+    <view class="tool-card card" bindtap="goToPage" data-url="/pages/toolbox/almanac">
+      <view class="tool-icon">📅</view>
+      <view class="tool-name">每日黄历</view>
+      <view class="tool-desc">今日宜忌，职场运势</view>
+      <view class="tool-rating" wx:if="{{todayRating}}">
+        <text class="star" wx:for="{{5}}" wx:key="index">{{index < todayRating ? '★' : '☆'}}</text>
+      </view>
+    </view>
+
+    <view class="tool-card card" bindtap="goToPage" data-url="/pages/toolbox/fortune">
+      <view class="tool-icon">🎋</view>
+      <view class="tool-name">天命签文</view>
+      <view class="tool-desc">抽取今日签文</view>
+    </view>
+
+    <view class="tool-card card" bindtap="goToPage" data-url="/pages/toolbox/bossWeather">
+      <view class="tool-icon">🌤️</view>
+      <view class="tool-name">老板气象台</view>
+      <view class="tool-desc">预测老板今日心情</view>
+    </view>
+
+    <view class="tool-card card" bindtap="goToPage" data-url="/pages/ai/chat">
+      <view class="tool-icon">⚔️</view>
+      <view class="tool-name">AI模拟对线</view>
+      <view class="tool-desc">职场情景模拟</view>
+    </view>
+  </view>
+</view>

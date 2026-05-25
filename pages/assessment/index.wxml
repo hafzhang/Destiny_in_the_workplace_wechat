@@ -1,0 +1,44 @@
+<!-- pages/assessment/index.wxml - 测评答题页 -->
+<view class="container">
+
+  <!-- 顶部进度条 -->
+  <view class="progress-section">
+    <view class="progress-info">
+      <text class="progress-label">第 {{currentIndex + 1}}/{{total}} 题</text>
+    </view>
+    <view class="progress-bar-bg">
+      <view class="progress-bar-fill" style="width: {{progress}}%"></view>
+    </view>
+  </view>
+
+  <!-- 题目区域 -->
+  <view class="question-area {{animating ? 'fade-out' : 'fade-in'}}">
+    <view class="question-text" wx:if="{{currentQuestion}}">
+      <text>{{currentQuestion.text}}</text>
+    </view>
+
+    <!-- 选项列表 -->
+    <view class="options-list" wx:if="{{currentQuestion}}">
+      <view
+        class="option-card {{selectedOption === index ? 'option-selected' : ''}}"
+        wx:for="{{currentQuestion.options}}"
+        wx:key="index"
+        bindtap="selectOption"
+        data-index="{{index}}"
+      >
+        <view class="option-indicator">
+          <text class="option-letter">{{item.label || letters[index]}}</text>
+        </view>
+        <text class="option-text">{{item.text}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部：上一题按钮 -->
+  <view class="bottom-actions" wx:if="{{currentIndex > 0}}">
+    <view class="btn-back" bindtap="prevQuestion">
+      <text class="btn-back-text">上一题</text>
+    </view>
+  </view>
+
+</view>

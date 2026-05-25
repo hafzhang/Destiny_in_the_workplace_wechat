@@ -1,0 +1,470 @@
+{
+  "project": "职场天命（Destiny in the Workplace）",
+  "branchName": "ralph/destiny-in-the-workplace",
+  "description": "纯前端微信小程序，核心玩法为古今职场性格测评（15角色/28题）+ 每日黄历 + 天命签文 + 老板心情气象台 + AI模拟对线（预设模板）。零服务端依赖，古风+现代扁平融合设计风格。",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "项目初始化与全局配置",
+      "description": "作为开发者，我需要创建微信小程序项目基础结构，包括 app.js、app.json、app.wxss、config.js、sitemap.json，注册所有页面路由和 TabBar 配置。",
+      "acceptanceCriteria": [
+        "创建 app.js 并初始化 App({})",
+        "创建 app.json，pages 数组包含全部 9 个页面路由：pages/index/index、pages/assessment/index、pages/result/index、pages/result/detail、pages/toolbox/index、pages/toolbox/almanac、pages/toolbox/bossWeather、pages/toolbox/fortune、pages/ai/chat",
+        "app.json 的 window 配置：backgroundColor #1a1a2e、navigationBarBackgroundColor #16213e、navigationBarTitleText '职场天命'、navigationBarTextStyle white",
+        "app.json 的 tabBar 配置包含 2 个 tab：天命(pages/index/index) 和 工具箱(pages/toolbox/index)，颜色 color #8e8e93、selectedColor #e2b968、backgroundColor #16213e",
+        "创建 config.js 导出空配置对象（预留 AI 配置项）",
+        "创建 sitemap.json 允许微信搜索",
+        "设置 style v2 和 lazyCodeLoading requiredComponents",
+        "所有页面目录及空的 wxml/wxss/js/json 文件已创建"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "TabBar 图标资源",
+      "description": "作为开发者，我需要创建 TabBar 所需的 4 个图标 PNG 文件到 images/tab/ 目录。",
+      "acceptanceCriteria": [
+        "创建 images/tab/ 目录",
+        "创建 destiny.png（天命 Tab 未选中图标，81x81px）",
+        "创建 destiny-active.png（天命 Tab 选中图标，金色，81x81px）",
+        "创建 toolbox.png（工具箱 Tab 未选中图标，81x81px）",
+        "创建 toolbox-active.png（工具箱 Tab 选中图标，金色，81x81px）",
+        "图标文件路径与 app.json 中 tabBar 配置的 iconPath/selectedIconPath 一致"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": "可使用简单 SVG 转 PNG 或生成占位图标"
+    },
+    {
+      "id": "US-003",
+      "title": "全局样式与主题系统",
+      "description": "作为开发者，我需要在 app.wxss 中建立统一的古风主题样式系统，定义全局颜色、卡片、按钮、文字样式。",
+      "acceptanceCriteria": [
+        "app.wxss 定义全局 page 背景色 #1a1a2e",
+        "定义 .card 类：背景 #0f3460、圆角 16rpx、内边距 24rpx",
+        "定义 .btn-primary 类：金色渐变背景（#e2b968 到 #d4a017）、圆角 32rpx、文字居中",
+        "定义 .btn-secondary 类：透明背景、金色边框、圆角 32rpx",
+        "定义 .title 类：serif 字体、金色 #e2b968、大字号",
+        "定义 .text-primary 白色 #ffffff、.text-secondary 灰色 #8e8e93",
+        "定义 .text-danger 警示色 #e94560",
+        "定义全局 page 左右边距 32rpx"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "数据层 - 角色数据模块",
+      "description": "作为开发者，我需要创建 data/roles.js，内嵌 15 个天命角色的完整定义数据，并提供 getRoleById 查询函数。",
+      "acceptanceCriteria": [
+        "创建 data/roles.js，导出 roles 数组和 getRoleById(roleId) 函数",
+        "15 个角色的 roleId 为：ppt_zhuge、liubamen、xiaoyao_xian、yanguan_xia、shangyang_pai、suqin_heishou、luban_jiang、guiguzi_mou、zhongyong_dao、mengzi_ji、hanxin_jiang、taibai_xian、laoniu_chen、jinyi_wei、heshen_shu",
+        "每个角色对象包含：roleId、name（如'天命·PPT诸葛'）、title（判词标题）、verdict（判词全文）、ancientRef、modernRef、abilities、survivalGuide、color",
+        "abilities 包含 6 个键：strategy、execution、communication、creativity、adaptability、stress（值为 0-100 整数）",
+        "survivalGuide 为包含 4 条字符串的数组",
+        "color 为角色主题色十六进制字符串",
+        "getRoleById(roleId) 返回匹配的角色对象，未找到返回 null",
+        "角色数据与 developer.md 中的角色设定完全一致"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "数据层 - 测评题目模块",
+      "description": "作为开发者，我需要创建 data/questions.js，内嵌 28 道测评题目，按 4 个维度分组，每个选项包含角色得分映射。",
+      "acceptanceCriteria": [
+        "创建 data/questions.js，导出 questions 数组和 shuffleWithinDimension() 函数",
+        "questions 数组包含 28 个题目对象，每个包含：id（1-28）、dimension、text、options",
+        "4 个维度各 7 题：communication（Q1-Q7）、execution（Q8-Q14）、value（Q15-Q21）、crisis（Q22-Q28）",
+        "每个 option 包含：text（选项文字）、scores（对象，键为 roleId 值为整数加分）、tag（标签文字）",
+        "scores 值严格按照 developer.md 题目设计表（如 Q1 选项A: ppt_zhuge:3, 选项B: liubamen:3 等）",
+        "shuffleWithinDimension() 返回打乱同维度内题目顺序后的新数组"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": "这是最大的数据文件，28题 x 4-6选项 x 多角色得分"
+    },
+    {
+      "id": "US-006",
+      "title": "工具层 - 通用工具模块",
+      "description": "作为开发者，我需要创建 utils/random.js（确定性伪随机数生成器）和 utils/storage.js（Storage 读写封装）。",
+      "acceptanceCriteria": [
+        "创建 utils/random.js，导出 hashDate(dateStr) 和 seededRandom(seed) 函数",
+        "hashDate(dateStr) 对日期字符串做哈希，返回非负整数，同一输入始终返回相同结果",
+        "seededRandom(seed) 返回 0-1 之间的确定性伪随机浮点数",
+        "创建 utils/storage.js，导出 get(key, defaultVal)、set(key, val)、remove(key) 函数",
+        "storage.get 在 key 不存在时返回 defaultVal，异常时也返回 defaultVal",
+        "storage.set 使用 wx.setStorageSync 并做 try-catch 异常处理"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-007",
+      "title": "工具层 - 测评计算逻辑",
+      "description": "作为开发者，我需要创建 utils/assessment.js，实现 submitAssessment 评分算法，遍历答案计算 15 角色得分并找出最高分角色。",
+      "acceptanceCriteria": [
+        "创建 utils/assessment.js，导入 data/roles.js 和 data/questions.js",
+        "submitAssessment(answers) 接收 answers 数组（索引为题号，值为选项索引）",
+        "遍历 28 道题，按 option.scores 累加 15 个角色的得分",
+        "找出最高分角色作为匹配结果",
+        "并列最高分时调用 breakTie() 按各维度得分差异打破平局",
+        "结果保存到 wx.setStorageSync('assessmentResult', result)",
+        "result 结构包含：role（roleId）、roleName、roleScores（15角色得分对象）、assessedAt（ISO 时间字符串）",
+        "getQuestions() 调用 shuffleWithinDimension 返回打乱后的题目",
+        "getRoleById(roleId) 从 roles 数据中查询并返回角色对象"
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": "依赖 US-004(roles) 和 US-005(questions) 和 US-006(storage)"
+    },
+    {
+      "id": "US-008",
+      "title": "页面 - 首页（天命 Tab）",
+      "description": "作为用户，打开小程序后看到首页，包含古风标题、角色展示区（已测评/未测评）、测评 CTA 按钮和 4 个快捷入口卡片。",
+      "acceptanceCriteria": [
+        "pages/index/index 页面完整实现（wxml + wxss + js + json）",
+        "页面顶部显示古风水墨标题'职场天命'",
+        "onLoad 时从 Storage 读取 assessmentResult 判断是否已测评",
+        "已测评状态：显示角色名、角色判词（title + verdict 节选）、'查看详情'按钮、'重新测评'按钮",
+        "未测评状态：显示引导文案'测测你的职场天命角色'",
+        "'开始天命测评'金色 CTA 按钮，点击 wx.navigateTo 跳转 /pages/assessment/index",
+        "2x2 网格布局的 4 个快捷入口卡片：每日黄历、天命签文、老板气象、AI对线",
+        "快捷入口点击跳转对应页面路径",
+        "实现 onShareAppMessage 返回分享配置（标题包含角色名或默认文案）",
+        "使用深蓝背景 + 金色强调色的古风主题"
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": "依赖 US-003(样式) 和 US-007(assessment)"
+    },
+    {
+      "id": "US-009",
+      "title": "页面 - 测评答题页",
+      "description": "作为用户，我逐题回答 28 道测评题目，顶部有进度条，选择后自动下一题，完成后跳转结果页。",
+      "acceptanceCriteria": [
+        "pages/assessment/index 页面完整实现",
+        "onLoad 时调用 getQuestions() 获取打乱后的题目列表，存储到 data",
+        "顶部显示进度条（当前题号/28）和百分比进度",
+        "每次展示一道题的题目文字和选项列表",
+        "选项使用卡片式按钮样式，点击后高亮选中状态",
+        "选择选项后延迟 300ms 自动跳转下一题（带淡入淡出过渡动画）",
+        "支持点击'上一题'按钮返回修改答案，回显之前的选择",
+        "data 中维护 answers 数组记录每题选择的选项索引",
+        "第 28 题完成后调用 submitAssessment(answers) 计算结果",
+        "计算完成后 wx.redirectTo 跳转 /pages/result/index",
+        "页面背景使用古风主题，题目区域使用半透明卡片"
+      ],
+      "priority": 9,
+      "passes": false,
+      "notes": "依赖 US-007(assessment logic)"
+    },
+    {
+      "id": "US-010",
+      "title": "页面 - 测评结果页布局与角色展示",
+      "description": "作为用户，完成测评后看到结果页，展示角色插画区域、角色名、判词、生存指南和操作按钮。",
+      "acceptanceCriteria": [
+        "pages/result/index 页面完整实现",
+        "onLoad 时从 Storage 读取 assessmentResult，无结果时跳转首页",
+        "根据 role 从 data/roles.js 获取完整角色信息",
+        "角色名称以金色大字显示（serif 字体，font-size >= 48rpx）",
+        "角色判词标题（title）和判词全文（verdict）分两行展示",
+        "展示 4 条职场生存指南（survivalGuide），每条前加序号标记",
+        "'分享给好友'按钮，触发 onShareAppMessage",
+        "'重新测评'按钮，wx.navigateTo 跳转测评页",
+        "'查看详情'按钮，wx.navigateTo 跳转 /pages/result/detail?roleId=xxx",
+        "onShareAppMessage 返回标题含角色名的分享卡片",
+        "页面使用角色主题色（role.color）作为强调色"
+      ],
+      "priority": 10,
+      "passes": false,
+      "notes": "依赖 US-004(roles)"
+    },
+    {
+      "id": "US-011",
+      "title": "Canvas 能力雷达图组件",
+      "description": "作为开发者，我需要实现一个 Canvas 六维能力雷达图，在结果页和详情页展示角色能力分布。",
+      "acceptanceCriteria": [
+        "创建 utils/radarChart.js 导出 drawRadarChart(canvasId, componentInstance, abilities, color) 函数",
+        "使用 Canvas 2D API 绘制六边形雷达图网格（3 层同心六边形背景线）",
+        "6 个维度标签：策略(strategy)、执行(execution)、沟通(communication)、创意(creativity)、适应(adaptability)、抗压(stress)",
+        "abilities 对象中的 6 个维度值（0-100）映射到雷达图数据点",
+        "数据区域使用角色主题色半透明填充（alpha 0.3）+ 实线边框",
+        "各数据点使用实心圆点标记",
+        "各维度标签显示在六边形外侧",
+        "适配设备像素比 dpr，确保 Canvas 不模糊",
+        "在 pages/result/index 和 pages/result/detail 中调用绘制"
+      ],
+      "priority": 11,
+      "passes": false,
+      "notes": "微信小程序 Canvas 使用 wx.createCanvasContext 或新版 Canvas 2D API"
+    },
+    {
+      "id": "US-012",
+      "title": "Canvas 分享海报生成",
+      "description": "作为开发者，我需要实现 Canvas 分享海报生成功能，用户可将测评结果保存为图片分享。",
+      "acceptanceCriteria": [
+        "创建 utils/poster.js 导出 generatePoster(componentInstance, role) 函数",
+        "Canvas 尺寸 750x1334（iPhone 6/7/8 比例）",
+        "海报背景使用深蓝渐变色",
+        "顶部显示角色名（金色大字，serif 字体）",
+        "中间区域显示角色判词节选（最多 3 行，超出省略）",
+        "底部显示标语'测测你的职场天命角色'",
+        "右下角预留小程序码占位区域（200x200rpx 白色方块）",
+        "使用 wx.canvasToTempFilePath 导出图片",
+        "导出成功后调用 wx.saveImageToPhotosAlbum 保存到相册",
+        "保存失败（用户拒绝授权）时提示用户开启相册权限",
+        "生成和保存过程中显示 loading 提示"
+      ],
+      "priority": 12,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-013",
+      "title": "页面 - 角色详情页",
+      "description": "作为用户，我查看某个天命角色的完整信息，包括判词、古代典故、现代对应、能力雷达图和生存指南。",
+      "acceptanceCriteria": [
+        "pages/result/detail 页面完整实现",
+        "接收页面参数 roleId（options.roleId），从 data/roles.js 获取角色详情",
+        "页面导航标题动态设置为角色名",
+        "展示角色名称（金色大字）和判词标题",
+        "展示判词全文（verdict）",
+        "展示古代典故（ancientRef）和现代对应（modernRef），用标签样式区分",
+        "调用 drawRadarChart 绘制完整能力雷达图（带各维度数值标签）",
+        "展示全部 4 条职场生存指南",
+        "整个页面使用角色主题色作为强调色（color 字段）",
+        "未传入 roleId 或角色不存在时显示错误提示并提供返回按钮"
+      ],
+      "priority": 13,
+      "passes": false,
+      "notes": "依赖 US-011(radarChart)"
+    },
+    {
+      "id": "US-014",
+      "title": "数据层 - 黄历与老板心情数据",
+      "description": "作为开发者，我需要创建 data/almanac.js（宜忌事项池和冲煞模板）和 data/bossWeather.js（天气类型和心情模板）。",
+      "acceptanceCriteria": [
+        "创建 data/almanac.js 导出 goodPool、badPool、clashTemplates、wisdoms",
+        "goodPool 包含至少 15 项宜事项字符串（如'汇报工作'、'推进项目'、'提加薪'等）",
+        "badPool 包含至少 14 项忌事项字符串（如'提离职'、'加班'、'做重要决定'等）",
+        "clashTemplates 包含至少 3 条冲煞模板字符串（含 {role}/{department}/{zodiac} 占位变量）",
+        "wisdoms 包含至少 10 条古人智慧名言",
+        "创建 data/bossWeather.js 导出 weatherTypes、moodTemplates、suggestionTemplates、forecastTemplates、tipTemplates",
+        "weatherTypes 包含 8 种天气：晴空万里、多云转晴、多云、阴天、雷阵雨、狂风暴雨、雾霾、雨后彩虹",
+        "各类模板数据充足，支持组合生成丰富结果"
+      ],
+      "priority": 14,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-015",
+      "title": "工具层 - 黄历生成逻辑",
+      "description": "作为开发者，我需要创建 utils/almanac.js，实现以日期为种子的确定性黄历生成算法。",
+      "acceptanceCriteria": [
+        "创建 utils/almanac.js，导入 data/almanac.js 和 utils/random.js",
+        "getAlmanac(dateStr) 接收日期字符串（如 '2026-05-07'），返回黄历对象",
+        "使用 hashDate(dateStr) 作为种子，从 goodPool 确定性抽取 3-5 项宜事项",
+        "从 badPool 确定性抽取 2-4 项忌事项",
+        "从 clashTemplates 确定性选择并填充模板变量生成冲煞提示",
+        "从 wisdoms 确定性选择一条古人智慧",
+        "生成综合运势评级（1-5 星）",
+        "同一日期始终返回完全相同的结果",
+        "返回对象结构：{ date, good, bad, clash, wisdom, rating }"
+      ],
+      "priority": 15,
+      "passes": false,
+      "notes": "依赖 US-006(random) 和 US-014(almanac data)"
+    },
+    {
+      "id": "US-016",
+      "title": "工具层 - 老板心情生成逻辑",
+      "description": "作为开发者，我需要创建 utils/bossWeather.js，实现结合日期种子和老板信息的心情生成算法。",
+      "acceptanceCriteria": [
+        "创建 utils/bossWeather.js，导入 data/bossWeather.js 和 utils/random.js",
+        "getBossWeather(bossInfo) 接收 { zodiac, constellation, mbti } 对象",
+        "使用 hashDate(today) + zodiac.hashCode() + constellation.hashCode() + mbti.hashCode() 组合生成种子",
+        "确定性选择天气类型、生成温度（心情温度，如 '18°C' ~ '36°C'）",
+        "生成心情等级 moodLevel（1-5 整数）",
+        "从模板组合生成 suggestion、avoid、forecast、tips 文本",
+        "同一天同一 bossInfo 始终返回相同结果",
+        "返回结构：{ weather, temperature, moodLevel, suggestion, avoid, forecast, tips }"
+      ],
+      "priority": 16,
+      "passes": false,
+      "notes": "依赖 US-006(random) 和 US-014(bossWeather data)"
+    },
+    {
+      "id": "US-017",
+      "title": "页面 - 工具箱首页（工具箱 Tab）",
+      "description": "作为用户，我进入工具箱页面，看到 4 个工具入口卡片，点击可跳转对应功能页面。",
+      "acceptanceCriteria": [
+        "pages/toolbox/index 页面完整实现",
+        "展示 4 个工具入口卡片：每日黄历·职场版、天命签文、老板心情气象台、AI模拟对线",
+        "每个卡片包含：工具名称、简短描述文字、装饰性图标区域",
+        "卡片使用 2x2 网格布局或单列列表布局",
+        "点击卡片 wx.navigateTo 跳转对应页面路径",
+        "每日黄历卡片额外显示今日简要运势（调用 getAlmanac 获取 rating 并展示星级）",
+        "整体古风 + 深蓝背景风格与首页一致"
+      ],
+      "priority": 17,
+      "passes": false,
+      "notes": "依赖 US-015(almanac utils)"
+    },
+    {
+      "id": "US-018",
+      "title": "页面 - 每日黄历·职场版",
+      "description": "作为用户，我查看今日职场黄历，了解宜忌事项、冲煞提示和古人智慧。",
+      "acceptanceCriteria": [
+        "pages/toolbox/almanac 页面完整实现",
+        "onLoad 时调用 getAlmanac(today) 获取当日黄历数据",
+        "顶部显示今日日期（YYYY年MM月DD日 格式）",
+        "'宜'区域：显示 3-5 项宜事项，每项前有绿色对勾图标，整体绿色调",
+        "'忌'区域：显示 2-4 项忌事项，每项前有红色叉号图标，整体红色调",
+        "冲煞提示区域，使用警示风格展示",
+        "综合运势评级以星级（1-5星）展示",
+        "古人智慧名言区域，使用引用样式展示",
+        "宜忌事项加载时有入场动画（从左滑入或淡入）",
+        "页面使用古风签纸/卷轴风格装饰元素"
+      ],
+      "priority": 18,
+      "passes": false,
+      "notes": "依赖 US-015(almanac utils)"
+    },
+    {
+      "id": "US-019",
+      "title": "数据层 - 签文库与签文抽取逻辑",
+      "description": "作为开发者，我需要创建 data/fortunes.js（30-50 条签文）和 utils/fortune.js（签文抽取与每日限抽逻辑）。",
+      "acceptanceCriteria": [
+        "创建 data/fortunes.js 导出 fortunes 数组",
+        "签文不少于 30 条，每条包含：id（编号）、level（签位）、poem（签诗）、interpretation（解签）、advice（建议）、ancientWisdom（古人智慧）、weight（权重）",
+        "签位概率分布通过 weight 值控制：上上签约 5%、上签约 20%、中签约 40%、下签约 25%、下下签约 10%",
+        "创建 utils/fortune.js，导入 data/fortunes.js 和 utils/storage.js",
+        "drawFortune() 先检查 Storage 中 fortuneRecord 的 date 是否为今日",
+        "今日已抽签：直接返回 { fortune: 已有签文, alreadyDrawn: true }",
+        "今日未抽签：按 weight 加权随机抽取一条，保存到 Storage（{ date: 今日, fortune: 签文 }），返回 { fortune, alreadyDrawn: false }"
+      ],
+      "priority": 19,
+      "passes": false,
+      "notes": "合并数据层和逻辑层为一个 story"
+    },
+    {
+      "id": "US-020",
+      "title": "页面 - 天命签文",
+      "description": "作为用户，我抽取今日签文，看到签位、签诗、解签、建议和古人智慧，签筒有摇签动画。",
+      "acceptanceCriteria": [
+        "pages/toolbox/fortune 页面完整实现",
+        "初始状态显示签筒图案和'抽签'按钮",
+        "点击'抽签'按钮触发签筒摇晃动画（CSS animation 旋转/摆动），持续约 2 秒",
+        "动画结束后调用 drawFortune() 获取签文结果",
+        "签文展示区：签位名称大字显示，颜色区分（上上签金色、上签绿色、中签蓝色、下签橙色、下下签红色）",
+        "展示签诗（poem，古风字体样式）、解签（interpretation）、建议（advice）、古人智慧（ancientWisdom）",
+        "签文背景使用古风签纸样式（偏黄底色 + 竖排文字风格）",
+        "已抽签状态直接显示结果，按钮变为灰色不可点击，提示'今日已抽签，明日再来'",
+        "实现 onShareAppMessage 分享签文给好友"
+      ],
+      "priority": 20,
+      "passes": false,
+      "notes": "依赖 US-019(fortune data + utils)"
+    },
+    {
+      "id": "US-021",
+      "title": "页面 - 老板心情气象台 - 表单与预报展示",
+      "description": "作为用户，我填写老板信息并查看今日心情预报，包含天气、温度、心情等级、建议和避坑指南。",
+      "acceptanceCriteria": [
+        "pages/toolbox/bossWeather 页面完整实现",
+        "老板信息表单：星座 picker（12 选 1）、生肖 picker（12 选 1）、MBTI picker（16 选 1）",
+        "onLoad 时从 Storage 读取 bossInfo，有值则自动填充表单",
+        "点击'查看今日预报'时保存 bossInfo 到 Storage 并调用 getBossWeather(bossInfo)",
+        "预报结果展示：天气图标 + 天气文字描述",
+        "温度显示（如'心情温度：28°C'）",
+        "心情等级（1-5 星或 emoji 表情）",
+        "今日建议（suggestion）卡片",
+        "避坑指南（avoid）卡片，警示色标识",
+        "分时段预报（forecast）文字说明",
+        "小贴士（tips）卡片"
+      ],
+      "priority": 21,
+      "passes": false,
+      "notes": "依赖 US-016(bossWeather utils)"
+    },
+    {
+      "id": "US-022",
+      "title": "页面 - 老板心情气象台 - 天气动画",
+      "description": "作为开发者，我需要为老板心情气象台添加天气动画效果，根据不同天气类型展示对应动画。",
+      "acceptanceCriteria": [
+        "晴空万里：太阳旋转动画（CSS animation）",
+        "多云/多云转晴：云朵飘动动画",
+        "阴天：灰色云层缓慢移动",
+        "雷阵雨：闪电闪烁 + 雨滴下落动画",
+        "狂风暴雨：密集雨滴 + 风向倾斜效果",
+        "雾霾：模糊渐变遮罩动画",
+        "雨后彩虹：彩虹渐现动画",
+        "动画区域位于天气预报卡片上方",
+        "使用纯 CSS animation 实现，不依赖额外图片资源"
+      ],
+      "priority": 22,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-023",
+      "title": "数据层 - AI 场景与预设回复库",
+      "description": "作为开发者，我需要创建 data/scenarios.js，包含 8 个职场场景和按角色 x 场景组合的预设回复库。",
+      "acceptanceCriteria": [
+        "创建 data/scenarios.js 导出 scenarios 数组和 presetReplies 对象",
+        "scenarios 包含 8 个场景：reject_request（拒绝同事不合理请求）、ask_raise（向老板提加薪）、handle_blame（被甩锅了怎么办）、reject_overtime（拒绝无效加班）、resign_gracefully（优雅地提离职）、handle_gossip（应对职场八卦）、negotiate_deadline（和产品经理砍需求）、team_conflict（处理团队冲突）",
+        "每个场景对象包含：id、title、description（场景描述文字）",
+        "presetReplies 结构为 { [scenarioId]: { [roleId]: replyObject } }",
+        "每个 replyObject 包含：greeting（开场白）、dialogues（对话数组，至少 3 轮，每轮含 opponent 和 suggestion 文字）、advice（总结建议）、quote（古文引用）",
+        "至少覆盖每个场景 8 个角色的预设回复（可复用通用模板补充其余角色）"
+      ],
+      "priority": 23,
+      "passes": false,
+      "notes": "这是较大的数据文件，至少需要 64 组预设回复"
+    },
+    {
+      "id": "US-024",
+      "title": "页面 - AI 模拟对线 - 场景选择",
+      "description": "作为用户，我进入 AI 对线页面，选择一个职场场景，页面检查我是否已完成测评。",
+      "acceptanceCriteria": [
+        "pages/ai/chat 页面完整实现",
+        "onLoad 时从 Storage 读取 assessmentResult",
+        "未测评时显示提示信息'请先完成天命测评'和'去测评'按钮（跳转首页）",
+        "已测评时进入场景选择状态",
+        "场景选择状态：展示 8 个场景卡片，每个显示场景 title",
+        "点击场景卡片进入对话状态，传入场景 id 和用户角色 roleId",
+        "场景卡片使用列表或网格布局，古风卡片样式"
+      ],
+      "priority": 24,
+      "passes": false,
+      "notes": "依赖 US-023(scenarios data)"
+    },
+    {
+      "id": "US-025",
+      "title": "页面 - AI 模拟对线 - 聊天对话 UI",
+      "description": "作为用户，选择场景后进入聊天式对话界面，展示预设的多轮对话内容，打字机效果逐字显示。",
+      "acceptanceCriteria": [
+        "选择场景后从 presetReplies[scenarioId][roleId] 获取预设回复",
+        "聊天 UI 使用气泡对话样式：左侧为'对方'消息（灰色气泡），右侧为'建议回复'（金色气泡）",
+        "按 greeting → dialogues（每轮先显示 opponent 再显示 suggestion）→ advice → quote 顺序展示",
+        "每条消息使用打字机效果逐字显示（每隔 50ms 显示一个字符）",
+        "打字机效果期间显示'...'加载动画",
+        "一条消息显示完毕后延迟 500ms 开始下一条",
+        "消息列表自动滚动到最新消息位置",
+        "全部对话展示完毕后显示'换个场景'按钮，点击返回场景选择状态",
+        "支持'换个场景'重新选择"
+      ],
+      "priority": 25,
+      "passes": false,
+      "notes": "依赖 US-024(场景选择页)"
+    }
+  ]
+}

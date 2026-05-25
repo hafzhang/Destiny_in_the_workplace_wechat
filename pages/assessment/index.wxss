@@ -1,0 +1,181 @@
+/* pages/assessment/index.wxss - 测评页样式 */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-bottom: 48rpx;
+}
+
+/* ========== 进度条 ========== */
+.progress-section {
+  padding: 32rpx 0 16rpx;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+
+.progress-label {
+  font-size: 28rpx;
+  color: rgba(226, 185, 104, 0.8);
+  letter-spacing: 4rpx;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 8rpx;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #e2b968, #d4a017);
+  border-radius: 4rpx;
+  transition: width 0.4s ease;
+}
+
+/* ========== 题目区域 ========== */
+.question-area {
+  flex: 1;
+  padding: 24rpx 0;
+}
+
+.question-text {
+  background-color: #0f3460;
+  border-radius: 16rpx;
+  padding: 48rpx 32rpx;
+  margin-bottom: 32rpx;
+  text-align: center;
+  border: 1rpx solid rgba(226, 185, 104, 0.1);
+}
+
+.question-text text {
+  font-size: 36rpx;
+  color: #ffffff;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* ========== 选项列表 ========== */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.option-card {
+  display: flex;
+  align-items: center;
+  background-color: #0f3460;
+  border-radius: 16rpx;
+  padding: 28rpx 24rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.25s ease;
+}
+
+.option-card:active {
+  background-color: rgba(15, 52, 96, 0.8);
+}
+
+/* 选中状态 - 金色边框 */
+.option-selected {
+  border-color: #e2b968;
+  background-color: rgba(226, 185, 104, 0.08);
+}
+
+.option-selected .option-indicator {
+  background-color: #e2b968;
+}
+
+.option-selected .option-letter {
+  color: #16213e;
+}
+
+.option-indicator {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease;
+}
+
+.option-letter {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: bold;
+  transition: color 0.25s ease;
+}
+
+.option-text {
+  font-size: 30rpx;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* ========== 底部操作 ========== */
+.bottom-actions {
+  padding: 24rpx 0;
+}
+
+.btn-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 2rpx solid rgba(226, 185, 104, 0.4);
+  border-radius: 48rpx;
+  padding: 20rpx 0;
+  text-align: center;
+}
+
+.btn-back:active {
+  background-color: rgba(226, 185, 104, 0.05);
+}
+
+.btn-back-text {
+  font-size: 28rpx;
+  color: rgba(226, 185, 104, 0.7);
+  letter-spacing: 4rpx;
+}
+
+/* ========== 淡入淡出动画 ========== */
+.fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.fade-out {
+  animation: fadeOut 0.2s ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(24rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-16rpx);
+  }
+}

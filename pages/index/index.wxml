@@ -1,0 +1,87 @@
+<!-- pages/index/index.wxml - 首页/天命 Tab -->
+<view class="container">
+
+  <!-- 顶部古风标题 -->
+  <view class="header">
+    <view class="header-ornament"></view>
+    <text class="header-title">职场天命</text>
+    <view class="header-subtitle">知己知彼，百战不殆</view>
+    <view class="header-ornament"></view>
+  </view>
+
+  <!-- 中间：测评结果 / 引导区域 -->
+  <view class="result-section">
+
+    <!-- 已有测评结果 -->
+    <block wx:if="{{hasResult}}">
+      <view class="result-card fade-in">
+        <view class="result-badge">你的天命角色</view>
+        <text class="result-role-name">{{role.name}}</text>
+        <text class="result-role-title">{{role.title}}</text>
+
+        <view class="result-actions">
+          <view class="btn-primary result-btn" bindtap="viewDetail" data-role-id="{{role.roleId}}">
+            查看详情
+          </view>
+          <view class="btn-secondary result-btn" bindtap="startAssessment">
+            重新测评
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 未有测评结果 -->
+    <block wx:else>
+      <view class="guide-section fade-in">
+        <view class="guide-icon-wrap">
+          <text class="guide-icon">天</text>
+        </view>
+        <text class="guide-text">测测你的职场天命角色</text>
+        <text class="guide-desc">十五种天命角色，你是哪一位？</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- CTA 按钮 -->
+  <view class="cta-wrap">
+    <view class="cta-button" bindtap="startAssessment">
+      <text class="cta-text">开始天命测评</text>
+    </view>
+  </view>
+
+  <!-- 底部：2x2 快捷入口 -->
+  <view class="quick-grid">
+    <view class="quick-card" bindtap="goToTool" data-path="/pages/toolbox/almanac">
+      <view class="quick-icon-wrap">
+        <text class="quick-icon">历</text>
+      </view>
+      <text class="quick-name">每日黄历</text>
+      <text class="quick-desc">今日宜忌早知道</text>
+    </view>
+
+    <view class="quick-card" bindtap="goToTool" data-path="/pages/toolbox/fortune">
+      <view class="quick-icon-wrap">
+        <text class="quick-icon">签</text>
+      </view>
+      <text class="quick-name">天命签文</text>
+      <text class="quick-desc">求一支职场运势签</text>
+    </view>
+
+    <view class="quick-card" bindtap="goToTool" data-path="/pages/toolbox/bossWeather">
+      <view class="quick-icon-wrap">
+        <text class="quick-icon">气</text>
+      </view>
+      <text class="quick-name">老板气象</text>
+      <text class="quick-desc">老板心情晴雨表</text>
+    </view>
+
+    <view class="quick-card" bindtap="goToTool" data-path="/pages/ai/chat">
+      <view class="quick-icon-wrap">
+        <text class="quick-icon">策</text>
+      </view>
+      <text class="quick-name">AI对线</text>
+      <text class="quick-desc">智能职场问答</text>
+    </view>
+  </view>
+
+</view>

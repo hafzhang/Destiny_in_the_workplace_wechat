@@ -1,0 +1,39 @@
+<scroll-view class="container almanac-container" scroll-y>
+  <view class="date-header">
+    <view class="date-text">{{dateText}}</view>
+    <view class="rating-stars">
+      <text class="star" wx:for="{{5}}" wx:key="index">{{index < rating ? '★' : '☆'}}</text>
+    </view>
+    <view class="rating-label">今日运势</view>
+  </view>
+
+  <view class="section good-section card fade-in">
+    <view class="section-header good-header">
+      <view class="section-icon">✓</view>
+      <view class="section-title">宜</view>
+    </view>
+    <view class="item-list">
+      <view class="good-item" wx:for="{{goodItems}}" wx:key="index">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="section bad-section card fade-in">
+    <view class="section-header bad-header">
+      <view class="section-icon">✗</view>
+      <view class="section-title">忌</view>
+    </view>
+    <view class="item-list">
+      <view class="bad-item" wx:for="{{badItems}}" wx:key="index">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="clash-section card fade-in">
+    <view class="section-title">⚡ 冲煞提示</view>
+    <view class="clash-text">{{clash}}</view>
+  </view>
+
+  <view class="wisdom-section card fade-in">
+    <view class="section-title">📖 古人智慧</view>
+    <view class="wisdom-text">{{wisdom}}</view>
+  </view>
+</scroll-view>

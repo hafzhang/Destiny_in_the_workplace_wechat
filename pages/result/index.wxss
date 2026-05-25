@@ -1,0 +1,111 @@
+/* pages/result/index.wxss - 结果页样式 */
+
+.result-container {
+  padding-bottom: 60rpx;
+}
+
+/* 顶部英雄区域 */
+.result-hero {
+  text-align: center;
+  padding: 60rpx 0 40rpx;
+}
+
+.role-name {
+  font-size: 60rpx;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  letter-spacing: 4rpx;
+}
+
+.role-title {
+  font-size: 30rpx;
+  color: #8e8e93;
+  margin-bottom: 20rpx;
+  font-style: italic;
+}
+
+.role-verdict {
+  font-size: 28rpx;
+  color: #cccccc;
+  line-height: 1.8;
+  text-align: left;
+  padding: 0 20rpx;
+}
+
+/* 雷达图区域 */
+.radar-section {
+  text-align: center;
+}
+
+.section-title {
+  font-size: 34rpx;
+  color: #e2b968;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: bold;
+  margin-bottom: 24rpx;
+  text-align: center;
+}
+
+.radar-canvas {
+  width: 650rpx;
+  height: 500rpx;
+  margin: 0 auto;
+}
+
+/* 生存指南区域 */
+.guide-item {
+  display: flex;
+  margin-bottom: 20rpx;
+  align-items: flex-start;
+}
+
+.guide-number {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background-color: #e2b968;
+  color: #16213e;
+  font-size: 24rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 16rpx;
+}
+
+.guide-text {
+  font-size: 28rpx;
+  color: #cccccc;
+  line-height: 1.6;
+  flex: 1;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-top: 40rpx;
+  padding: 0 20rpx;
+}
+
+.action-buttons .btn-primary {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.action-buttons .btn-secondary {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 海报画布 - 隐藏在屏幕外 */
+.poster-canvas {
+  position: fixed;
+  left: -9999rpx;
+  top: -9999rpx;
+  width: 750px;
+  height: 1334px;
+}

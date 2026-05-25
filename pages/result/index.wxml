@@ -1,0 +1,30 @@
+<scroll-view class="container result-container" scroll-y>
+  <view class="result-hero" wx:if="{{role}}">
+    <view class="role-name" style="color: {{role.color || '#e2b968'}}">{{role.name}}</view>
+    <view class="role-title">{{role.title}}</view>
+    <view class="divider"></view>
+    <view class="role-verdict">{{role.verdict}}</view>
+  </view>
+
+  <view class="radar-section card" wx:if="{{role}}">
+    <view class="section-title">能力图谱</view>
+    <canvas type="2d" id="radarCanvas" class="radar-canvas"></canvas>
+  </view>
+
+  <view class="guide-section card" wx:if="{{role}}">
+    <view class="section-title">职场生存指南</view>
+    <view class="guide-item" wx:for="{{role.survivalGuide}}" wx:key="index">
+      <view class="guide-number">{{index + 1}}</view>
+      <view class="guide-text">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="action-buttons">
+    <button class="btn-primary" open-type="share">分享给好友</button>
+    <view class="btn-primary" bindtap="generatePoster">生成海报</view>
+    <view class="btn-secondary" bindtap="viewDetail">查看详情</view>
+    <view class="btn-secondary" bindtap="reAssess">重新测评</view>
+  </view>
+
+  <canvas type="2d" id="posterCanvas" class="poster-canvas"></canvas>
+</scroll-view>

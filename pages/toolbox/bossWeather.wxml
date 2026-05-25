@@ -1,0 +1,224 @@
+<!-- pages/toolbox/bossWeather.wxml - 老板心情气象台 -->
+<view class="container">
+
+  <!-- ==================== 表单状态 ==================== -->
+  <view class="form-state" wx:if="{{!showForecast}}">
+    <!-- 标题区 -->
+    <view class="header">
+      <view class="page-title">老板心情气象台</view>
+      <view class="page-subtitle">填写老板信息，预测今日心情</view>
+    </view>
+
+    <!-- 星座选择 -->
+    <view class="picker-card card">
+      <view class="picker-label">
+        <text class="picker-icon">⭐</text>
+        <text>老板星座</text>
+      </view>
+      <picker mode="selector" range="{{constellations}}" bindchange="onConstellationChange">
+        <view class="picker-value">
+          <text class="{{constellationIndex >= 0 ? 'selected' : 'placeholder'}}">
+            {{constellationIndex >= 0 ? constellations[constellationIndex] : '请选择'}}
+          </text>
+          <text class="picker-arrow">▸</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 生肖选择 -->
+    <view class="picker-card card">
+      <view class="picker-label">
+        <text class="picker-icon">🐉</text>
+        <text>老板生肖</text>
+      </view>
+      <picker mode="selector" range="{{zodiacs}}" bindchange="onZodiacChange">
+        <view class="picker-value">
+          <text class="{{zodiacIndex >= 0 ? 'selected' : 'placeholder'}}">
+            {{zodiacIndex >= 0 ? zodiacs[zodiacIndex] : '请选择'}}
+          </text>
+          <text class="picker-arrow">▸</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- MBTI选择 -->
+    <view class="picker-card card">
+      <view class="picker-label">
+        <text class="picker-icon">🧠</text>
+        <text>老板MBTI</text>
+      </view>
+      <picker mode="selector" range="{{mbtis}}" bindchange="onMbtiChange">
+        <view class="picker-value">
+          <text class="{{mbtiIndex >= 0 ? 'selected' : 'placeholder'}}">
+            {{mbtiIndex >= 0 ? mbtis[mbtiIndex] : '请选择'}}
+          </text>
+          <text class="picker-arrow">▸</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 查看预报按钮 -->
+    <view class="btn-submit-wrap">
+      <button class="btn-primary btn-forecast" bindtap="getForecast">查看今日预报</button>
+    </view>
+  </view>
+
+  <!-- ==================== 预报状态 ==================== -->
+  <view class="forecast-state fade-in" wx:if="{{showForecast && forecast}}">
+
+    <!-- 天气动画区域 -->
+    <view class="weather-animation-area {{'weather-' + forecast.weather.id}}">
+      <!-- 晴天 -->
+      <view class="anim-sun" wx:if="{{forecast.weather.id === 'sunny'}}">
+        <view class="sun-body"></view>
+        <view class="sun-ray sun-ray-1"></view>
+        <view class="sun-ray sun-ray-2"></view>
+        <view class="sun-ray sun-ray-3"></view>
+        <view class="sun-ray sun-ray-4"></view>
+        <view class="sun-ray sun-ray-5"></view>
+        <view class="sun-ray sun-ray-6"></view>
+      </view>
+
+      <!-- 多云转晴 -->
+      <view class="anim-partly-cloudy" wx:if="{{forecast.weather.id === 'partly_cloudy'}}">
+        <view class="mini-sun"></view>
+        <view class="cloud cloud-float-1"></view>
+        <view class="cloud cloud-float-2"></view>
+      </view>
+
+      <!-- 多云 -->
+      <view class="anim-cloudy" wx:if="{{forecast.weather.id === 'cloudy'}}">
+        <view class="cloud cloud-large cloud-slow-1"></view>
+        <view class="cloud cloud-large cloud-slow-2"></view>
+        <view class="cloud cloud-large cloud-slow-3"></view>
+      </view>
+
+      <!-- 阴天 -->
+      <view class="anim-overcast" wx:if="{{forecast.weather.id === 'overcast'}}">
+        <view class="overcast-overlay"></view>
+        <view class="cloud cloud-dark cloud-drift-1"></view>
+        <view class="cloud cloud-dark cloud-drift-2"></view>
+      </view>
+
+      <!-- 雷阵雨 -->
+      <view class="anim-thunderstorm" wx:if="{{forecast.weather.id === 'thunderstorm'}}">
+        <view class="lightning"></view>
+        <view class="cloud cloud-thunder"></view>
+        <view class="rain-drops">
+          <view class="rain-drop rain-drop-1"></view>
+          <view class="rain-drop rain-drop-2"></view>
+          <view class="rain-drop rain-drop-3"></view>
+          <view class="rain-drop rain-drop-4"></view>
+          <view class="rain-drop rain-drop-5"></view>
+          <view class="rain-drop rain-drop-6"></view>
+          <view class="rain-drop rain-drop-7"></view>
+          <view class="rain-drop rain-drop-8"></view>
+        </view>
+      </view>
+
+      <!-- 狂风暴雨 -->
+      <view class="anim-storm" wx:if="{{forecast.weather.id === 'storm'}}">
+        <view class="storm-wind"></view>
+        <view class="rain-drops rain-heavy">
+          <view class="rain-drop rain-tilted rain-drop-1"></view>
+          <view class="rain-drop rain-tilted rain-drop-2"></view>
+          <view class="rain-drop rain-tilted rain-drop-3"></view>
+          <view class="rain-drop rain-tilted rain-drop-4"></view>
+          <view class="rain-drop rain-tilted rain-drop-5"></view>
+          <view class="rain-drop rain-tilted rain-drop-6"></view>
+          <view class="rain-drop rain-tilted rain-drop-7"></view>
+          <view class="rain-drop rain-tilted rain-drop-8"></view>
+          <view class="rain-drop rain-tilted rain-drop-9"></view>
+          <view class="rain-drop rain-tilted rain-drop-10"></view>
+        </view>
+        <view class="lightning lightning-fast"></view>
+      </view>
+
+      <!-- 雾霾 -->
+      <view class="anim-haze" wx:if="{{forecast.weather.id === 'haze'}}">
+        <view class="haze-layer haze-layer-1"></view>
+        <view class="haze-layer haze-layer-2"></view>
+        <view class="haze-layer haze-layer-3"></view>
+      </view>
+
+      <!-- 雨后彩虹 -->
+      <view class="anim-rainbow" wx:if="{{forecast.weather.id === 'rainbow'}}">
+        <view class="rainbow-bar">
+          <view class="rainbow-color rainbow-red"></view>
+          <view class="rainbow-color rainbow-orange"></view>
+          <view class="rainbow-color rainbow-yellow"></view>
+          <view class="rainbow-color rainbow-green"></view>
+          <view class="rainbow-color rainbow-blue"></view>
+          <view class="rainbow-color rainbow-purple"></view>
+        </view>
+        <view class="mini-sun rainbow-sun"></view>
+      </view>
+    </view>
+
+    <!-- 天气信息概览 -->
+    <view class="weather-summary card">
+      <view class="weather-icon-text">
+        <text class="weather-big-icon">{{forecast.weather.icon}}</text>
+        <text class="weather-name">{{forecast.weather.name}}</text>
+      </view>
+      <view class="weather-temp">
+        <text class="temp-label">心情温度：</text>
+        <text class="temp-value">{{forecast.temperature}}</text>
+      </view>
+    </view>
+
+    <!-- 心情星级 -->
+    <view class="mood-stars card">
+      <view class="mood-label">心情指数</view>
+      <view class="stars-row">
+        <text class="star {{item === 'filled' ? 'star-filled' : 'star-empty'}}" wx:for="{{forecast.stars}}" wx:key="index">
+          {{item === 'filled' ? '★' : '☆'}}
+        </text>
+      </view>
+      <view class="mood-desc">{{forecast.moodDescription}}</view>
+    </view>
+
+    <!-- 今日建议 -->
+    <view class="tip-card card">
+      <view class="tip-header">
+        <text class="tip-icon">💡</text>
+        <text class="tip-title">今日建议</text>
+      </view>
+      <view class="tip-content">{{forecast.suggestion}}</view>
+    </view>
+
+    <!-- 避免事项 -->
+    <view class="tip-card card card-warn">
+      <view class="tip-header">
+        <text class="tip-icon">⚠️</text>
+        <text class="tip-title">注意事项</text>
+      </view>
+      <view class="tip-content">{{forecast.avoid}}</view>
+    </view>
+
+    <!-- 分时段预报 -->
+    <view class="tip-card card">
+      <view class="tip-header">
+        <text class="tip-icon">📊</text>
+        <text class="tip-title">分时段预报</text>
+      </view>
+      <view class="tip-content">{{forecast.forecast}}</view>
+    </view>
+
+    <!-- 小贴士 -->
+    <view class="tip-card card card-tips">
+      <view class="tip-header">
+        <text class="tip-icon">📝</text>
+        <text class="tip-title">职场小贴士</text>
+      </view>
+      <view class="tip-content">{{forecast.tips}}</view>
+    </view>
+
+    <!-- 底部按钮 -->
+    <view class="btn-group">
+      <button class="btn-secondary" bindtap="editBossInfo">修改老板信息</button>
+      <button class="btn-primary btn-refetch" bindtap="refetchForecast">重新预测</button>
+    </view>
+  </view>
+
+</view>

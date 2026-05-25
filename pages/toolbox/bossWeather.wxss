@@ -1,0 +1,818 @@
+/* pages/toolbox/bossWeather.wxss - 老板心情气象台样式 */
+
+/* ==================== 通用布局 ==================== */
+
+.container {
+  padding-bottom: 60rpx;
+}
+
+/* ==================== 表单状态 ==================== */
+
+.header {
+  text-align: center;
+  padding: 40rpx 0 48rpx;
+}
+
+.page-title {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  color: #e2b968;
+  font-size: 52rpx;
+  font-weight: bold;
+  letter-spacing: 4rpx;
+}
+
+.page-subtitle {
+  color: #8e8e93;
+  font-size: 28rpx;
+  margin-top: 16rpx;
+}
+
+/* 选择器卡片 */
+.picker-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx !important;
+}
+
+.picker-label {
+  display: flex;
+  align-items: center;
+  font-size: 30rpx;
+  color: #ffffff;
+}
+
+.picker-icon {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+}
+
+.picker-value {
+  display: flex;
+  align-items: center;
+}
+
+.picker-value .placeholder {
+  color: #8e8e93;
+  font-size: 28rpx;
+}
+
+.picker-value .selected {
+  color: #e2b968;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.picker-arrow {
+  color: #8e8e93;
+  font-size: 28rpx;
+  margin-left: 12rpx;
+}
+
+/* 提交按钮 */
+.btn-submit-wrap {
+  margin-top: 48rpx;
+  padding: 0 24rpx;
+}
+
+.btn-forecast {
+  width: 100%;
+}
+
+/* ==================== 预报状态 ==================== */
+
+.forecast-state {
+  padding-top: 20rpx;
+}
+
+/* ==================== 天气动画区域 ==================== */
+
+.weather-animation-area {
+  height: 300rpx;
+  margin: 0 auto 32rpx;
+  border-radius: 24rpx;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- 晴天 (sunny) --- */
+.weather-sunny {
+  background: linear-gradient(180deg, #4a90d9 0%, #87ceeb 50%, #ffe4b5 100%);
+}
+
+.anim-sun {
+  position: relative;
+  width: 120rpx;
+  height: 120rpx;
+}
+
+.sun-body {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7a0 0%, #ffd700 50%, #ffa500 100%);
+  box-shadow: 0 0 40rpx 16rpx rgba(255, 215, 0, 0.6),
+              0 0 80rpx 32rpx rgba(255, 165, 0, 0.3);
+  animation: sunPulse 3s ease-in-out infinite;
+}
+
+.sun-ray {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8rpx;
+  height: 40rpx;
+  background: linear-gradient(to top, rgba(255, 215, 0, 0.8), rgba(255, 215, 0, 0));
+  border-radius: 4rpx;
+  transform-origin: center 80rpx;
+}
+
+.sun-ray-1 { transform: translate(-50%, -80rpx) rotate(0deg); }
+.sun-ray-2 { transform: translate(-50%, -80rpx) rotate(60deg); }
+.sun-ray-3 { transform: translate(-50%, -80rpx) rotate(120deg); }
+.sun-ray-4 { transform: translate(-50%, -80rpx) rotate(180deg); }
+.sun-ray-5 { transform: translate(-50%, -80rpx) rotate(240deg); }
+.sun-ray-6 { transform: translate(-50%, -80rpx) rotate(300deg); }
+
+.anim-sun {
+  animation: sunRotate 20s linear infinite;
+}
+
+@keyframes sunRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sunPulse {
+  0%, 100% {
+    box-shadow: 0 0 40rpx 16rpx rgba(255, 215, 0, 0.6),
+                0 0 80rpx 32rpx rgba(255, 165, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 60rpx 24rpx rgba(255, 215, 0, 0.8),
+                0 0 120rpx 48rpx rgba(255, 165, 0, 0.4);
+  }
+}
+
+/* --- 多云转晴 (partly_cloudy) --- */
+.weather-partly_cloudy {
+  background: linear-gradient(180deg, #5b9bd5 0%, #87ceeb 60%, #d4edfc 100%);
+}
+
+.anim-partly-cloudy {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.mini-sun {
+  position: absolute;
+  top: 40rpx;
+  right: 80rpx;
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7a0, #ffd700);
+  box-shadow: 0 0 30rpx 10rpx rgba(255, 215, 0, 0.5);
+  animation: sunPulse 3s ease-in-out infinite;
+}
+
+/* 通用云朵 */
+.cloud {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 100rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.cloud-float-1 {
+  width: 160rpx;
+  height: 50rpx;
+  top: 80rpx;
+  left: 40rpx;
+  animation: cloudFloat 6s ease-in-out infinite;
+}
+
+.cloud-float-1::before {
+  width: 70rpx;
+  height: 70rpx;
+  top: -36rpx;
+  left: 24rpx;
+}
+
+.cloud-float-1::after {
+  width: 50rpx;
+  height: 50rpx;
+  top: -22rpx;
+  left: 80rpx;
+}
+
+.cloud-float-2 {
+  width: 120rpx;
+  height: 40rpx;
+  top: 150rpx;
+  left: 260rpx;
+  animation: cloudFloat 8s ease-in-out infinite reverse;
+}
+
+.cloud-float-2::before {
+  width: 50rpx;
+  height: 50rpx;
+  top: -28rpx;
+  left: 20rpx;
+}
+
+.cloud-float-2::after {
+  width: 40rpx;
+  height: 40rpx;
+  top: -18rpx;
+  left: 60rpx;
+}
+
+@keyframes cloudFloat {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(40rpx); }
+}
+
+/* --- 多云 (cloudy) --- */
+.weather-cloudy {
+  background: linear-gradient(180deg, #7f8c8d 0%, #95a5a6 60%, #bdc3c7 100%);
+}
+
+.anim-cloudy {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.cloud-large {
+  background: #dfe6e9;
+}
+
+.cloud-large::before,
+.cloud-large::after {
+  background: #dfe6e9;
+}
+
+.cloud-slow-1 {
+  width: 200rpx;
+  height: 60rpx;
+  top: 60rpx;
+  left: 20rpx;
+  animation: cloudDrift 12s linear infinite;
+}
+
+.cloud-slow-1::before {
+  width: 80rpx;
+  height: 80rpx;
+  top: -44rpx;
+  left: 30rpx;
+}
+
+.cloud-slow-1::after {
+  width: 60rpx;
+  height: 60rpx;
+  top: -28rpx;
+  left: 100rpx;
+}
+
+.cloud-slow-2 {
+  width: 180rpx;
+  height: 55rpx;
+  top: 130rpx;
+  left: 180rpx;
+  animation: cloudDrift 15s linear infinite;
+  animation-delay: -5s;
+}
+
+.cloud-slow-2::before {
+  width: 70rpx;
+  height: 70rpx;
+  top: -38rpx;
+  left: 28rpx;
+}
+
+.cloud-slow-2::after {
+  width: 54rpx;
+  height: 54rpx;
+  top: -24rpx;
+  left: 90rpx;
+}
+
+.cloud-slow-3 {
+  width: 140rpx;
+  height: 45rpx;
+  top: 200rpx;
+  left: 80rpx;
+  animation: cloudDrift 18s linear infinite;
+  animation-delay: -10s;
+}
+
+.cloud-slow-3::before {
+  width: 56rpx;
+  height: 56rpx;
+  top: -30rpx;
+  left: 20rpx;
+}
+
+.cloud-slow-3::after {
+  width: 42rpx;
+  height: 42rpx;
+  top: -18rpx;
+  left: 70rpx;
+}
+
+@keyframes cloudDrift {
+  0% { transform: translateX(-100rpx); }
+  100% { transform: translateX(750rpx); }
+}
+
+/* --- 阴天 (overcast) --- */
+.weather-overcast {
+  background: linear-gradient(180deg, #4a4a4a 0%, #5a5a5a 60%, #6a6a6a 100%);
+}
+
+.anim-overcast {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.overcast-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  animation: overcastPulse 4s ease-in-out infinite;
+}
+
+@keyframes overcastPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+.cloud-dark {
+  background: #636e72;
+}
+
+.cloud-dark::before,
+.cloud-dark::after {
+  background: #636e72;
+}
+
+.cloud-drift-1 {
+  width: 240rpx;
+  height: 70rpx;
+  top: 80rpx;
+  left: 40rpx;
+  animation: cloudDrift 20s linear infinite;
+}
+
+.cloud-drift-1::before {
+  width: 90rpx;
+  height: 90rpx;
+  top: -50rpx;
+  left: 40rpx;
+}
+
+.cloud-drift-1::after {
+  width: 70rpx;
+  height: 70rpx;
+  top: -32rpx;
+  left: 120rpx;
+}
+
+.cloud-drift-2 {
+  width: 200rpx;
+  height: 60rpx;
+  top: 160rpx;
+  left: 200rpx;
+  animation: cloudDrift 25s linear infinite;
+  animation-delay: -8s;
+}
+
+.cloud-drift-2::before {
+  width: 80rpx;
+  height: 80rpx;
+  top: -44rpx;
+  left: 30rpx;
+}
+
+.cloud-drift-2::after {
+  width: 60rpx;
+  height: 60rpx;
+  top: -28rpx;
+  left: 100rpx;
+}
+
+/* --- 雷阵雨 (thunderstorm) --- */
+.weather-thunderstorm {
+  background: linear-gradient(180deg, #2d3436 0%, #3d3d3d 60%, #4a4a4a 100%);
+}
+
+.anim-thunderstorm {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.cloud-thunder {
+  width: 220rpx;
+  height: 65rpx;
+  top: 30rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #4a4a4a;
+  position: absolute;
+  z-index: 2;
+}
+
+.cloud-thunder::before {
+  width: 90rpx;
+  height: 90rpx;
+  top: -48rpx;
+  left: 35rpx;
+  background: #4a4a4a;
+}
+
+.cloud-thunder::after {
+  width: 70rpx;
+  height: 70rpx;
+  top: -32rpx;
+  left: 110rpx;
+  background: #4a4a4a;
+}
+
+.lightning {
+  position: absolute;
+  top: 60rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16rpx;
+  height: 80rpx;
+  background: #ffeaa7;
+  clip-path: polygon(0 0, 100% 0, 60% 40%, 100% 40%, 30% 100%, 50% 55%, 0 55%);
+  z-index: 3;
+  animation: lightningFlash 2s ease-in-out infinite;
+}
+
+.lightning-fast {
+  animation: lightningFlash 0.8s ease-in-out infinite;
+}
+
+@keyframes lightningFlash {
+  0%, 100% { opacity: 0; }
+  10% { opacity: 1; }
+  12% { opacity: 0; }
+  20% { opacity: 1; }
+  22% { opacity: 0; }
+  30% { opacity: 0.8; }
+  32% { opacity: 0; }
+}
+
+/* 雨滴 */
+.rain-drops {
+  position: absolute;
+  top: 100rpx;
+  left: 0;
+  width: 100%;
+  height: 200rpx;
+}
+
+.rain-drop {
+  position: absolute;
+  width: 4rpx;
+  height: 20rpx;
+  background: linear-gradient(to bottom, transparent, rgba(116, 185, 255, 0.8));
+  border-radius: 2rpx;
+  animation: rainFall 0.8s linear infinite;
+}
+
+.rain-drop-1 { left: 10%; animation-delay: 0s; }
+.rain-drop-2 { left: 20%; animation-delay: 0.1s; }
+.rain-drop-3 { left: 35%; animation-delay: 0.3s; }
+.rain-drop-4 { left: 50%; animation-delay: 0.15s; }
+.rain-drop-5 { left: 60%; animation-delay: 0.4s; }
+.rain-drop-6 { left: 72%; animation-delay: 0.05s; }
+.rain-drop-7 { left: 82%; animation-delay: 0.25s; }
+.rain-drop-8 { left: 92%; animation-delay: 0.35s; }
+
+@keyframes rainFall {
+  0% { transform: translateY(-20rpx); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(200rpx); opacity: 0; }
+}
+
+/* --- 狂风暴雨 (storm) --- */
+.weather-storm {
+  background: linear-gradient(180deg, #1a1a2e 0%, #2d2d44 60%, #3d3d55 100%);
+}
+
+.anim-storm {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.storm-wind {
+  position: absolute;
+  top: 40rpx;
+  left: -20rpx;
+  width: 200rpx;
+  height: 6rpx;
+  background: linear-gradient(to right, transparent, rgba(200, 200, 200, 0.3), transparent);
+  border-radius: 3rpx;
+  animation: windBlow 1.5s ease-in-out infinite;
+}
+
+.storm-wind::before {
+  content: '';
+  position: absolute;
+  top: 30rpx;
+  left: 60rpx;
+  width: 160rpx;
+  height: 4rpx;
+  background: linear-gradient(to right, transparent, rgba(200, 200, 200, 0.2), transparent);
+  border-radius: 2rpx;
+  animation: windBlow 1.8s ease-in-out infinite;
+  animation-delay: 0.4s;
+}
+
+@keyframes windBlow {
+  0% { transform: translateX(-60rpx); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateX(400rpx); opacity: 0; }
+}
+
+.rain-heavy .rain-drop {
+  width: 5rpx;
+  height: 28rpx;
+}
+
+.rain-tilted {
+  animation: rainFallTilted 0.5s linear infinite !important;
+}
+
+.rain-heavy .rain-drop-9 { left: 40%; animation-delay: 0.2s; }
+.rain-heavy .rain-drop-10 { left: 55%; animation-delay: 0.1s; }
+
+@keyframes rainFallTilted {
+  0% { transform: translateY(-20rpx) translateX(0) rotate(15deg); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(200rpx) translateX(40rpx) rotate(15deg); opacity: 0; }
+}
+
+/* --- 雾霾 (haze) --- */
+.weather-haze {
+  background: linear-gradient(180deg, #636e72 0%, #8c8c8c 60%, #a0a0a0 100%);
+}
+
+.anim-haze {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.haze-layer {
+  position: absolute;
+  width: 120%;
+  height: 80rpx;
+  left: -10%;
+  background: linear-gradient(to right, transparent, rgba(180, 180, 180, 0.4), rgba(200, 200, 200, 0.6), rgba(180, 180, 180, 0.4), transparent);
+  border-radius: 40rpx;
+  filter: blur(8rpx);
+}
+
+.haze-layer-1 {
+  top: 50rpx;
+  animation: hazeDrift 8s ease-in-out infinite;
+}
+
+.haze-layer-2 {
+  top: 120rpx;
+  height: 100rpx;
+  animation: hazeDrift 10s ease-in-out infinite reverse;
+  animation-delay: -3s;
+  background: linear-gradient(to right, transparent, rgba(160, 160, 160, 0.5), rgba(190, 190, 190, 0.7), rgba(160, 160, 160, 0.5), transparent);
+}
+
+.haze-layer-3 {
+  top: 200rpx;
+  height: 60rpx;
+  animation: hazeDrift 12s ease-in-out infinite;
+  animation-delay: -6s;
+}
+
+@keyframes hazeDrift {
+  0%, 100% { transform: translateX(-40rpx); opacity: 0.5; }
+  50% { transform: translateX(40rpx); opacity: 0.9; }
+}
+
+/* --- 雨后彩虹 (rainbow) --- */
+.weather-rainbow {
+  background: linear-gradient(180deg, #4a90d9 0%, #74b9ff 40%, #dfe6e9 70%, #ffeaa7 100%);
+}
+
+.anim-rainbow {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.rainbow-bar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  width: 0;
+  animation: rainbowExpand 2s ease-out forwards;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.rainbow-color {
+  width: 100%;
+  height: 14rpx;
+  opacity: 0.8;
+}
+
+.rainbow-red { background: #e74c3c; }
+.rainbow-orange { background: #e67e22; }
+.rainbow-yellow { background: #f1c40f; }
+.rainbow-green { background: #2ecc71; }
+.rainbow-blue { background: #3498db; }
+.rainbow-purple { background: #9b59b6; }
+
+@keyframes rainbowExpand {
+  0% { width: 0; border-radius: 0; }
+  100% { width: 80%; border-radius: 8rpx; }
+}
+
+.rainbow-sun {
+  position: absolute;
+  top: 30rpx;
+  right: 40rpx;
+  width: 60rpx;
+  height: 60rpx;
+  animation: sunPulse 3s ease-in-out infinite;
+}
+
+/* ==================== 天气概览卡片 ==================== */
+
+.weather-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx !important;
+}
+
+.weather-icon-text {
+  display: flex;
+  align-items: center;
+}
+
+.weather-big-icon {
+  font-size: 72rpx;
+  margin-right: 20rpx;
+}
+
+.weather-name {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #e2b968;
+}
+
+.weather-temp {
+  display: flex;
+  align-items: baseline;
+}
+
+.temp-label {
+  font-size: 26rpx;
+  color: #8e8e93;
+}
+
+.temp-value {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #e2b968;
+}
+
+/* ==================== 心情星级 ==================== */
+
+.mood-stars {
+  text-align: center;
+  padding: 28rpx 32rpx !important;
+}
+
+.mood-label {
+  font-size: 26rpx;
+  color: #8e8e93;
+  margin-bottom: 16rpx;
+}
+
+.stars-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+
+.star {
+  font-size: 48rpx;
+  margin: 0 6rpx;
+}
+
+.star-filled {
+  color: #e2b968;
+}
+
+.star-empty {
+  color: #4a4a4a;
+}
+
+.mood-desc {
+  font-size: 28rpx;
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+/* ==================== 提示卡片 ==================== */
+
+.tip-card {
+  padding: 28rpx 32rpx !important;
+}
+
+.tip-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.tip-icon {
+  font-size: 36rpx;
+  margin-right: 12rpx;
+}
+
+.tip-title {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #e2b968;
+}
+
+.tip-content {
+  font-size: 28rpx;
+  color: #d0d0d0;
+  line-height: 1.8;
+}
+
+/* 警告卡片 - 红色调 */
+.card-warn {
+  border-left: 6rpx solid #e94560 !important;
+}
+
+/* 小贴士卡片 - 蓝色调 */
+.card-tips {
+  border-left: 6rpx solid #74b9ff !important;
+}
+
+/* ==================== 底部按钮组 ==================== */
+
+.btn-group {
+  display: flex;
+  gap: 24rpx;
+  padding: 32rpx 0;
+}
+
+.btn-group .btn-secondary {
+  flex: 1;
+}
+
+.btn-group .btn-primary {
+  flex: 1;
+}
+
+.btn-refetch {
+  width: 100%;
+}

@@ -1,0 +1,66 @@
+<scroll-view class="container detail-container" scroll-y>
+  <view class="detail-hero" wx:if="{{role}}">
+    <view class="role-name" style="color: {{role.color || '#e2b968'}}">{{role.name}}</view>
+    <view class="role-title">{{role.title}}</view>
+    <view class="divider"></view>
+  </view>
+
+  <view class="detail-section card" wx:if="{{role}}">
+    <view class="section-title">判词</view>
+    <view class="verdict-text">{{role.verdict}}</view>
+  </view>
+
+  <view class="tags-row" wx:if="{{role}}">
+    <view class="tag tag-ancient">{{role.ancientRef}}</view>
+    <view class="tag tag-modern">{{role.modernRef}}</view>
+  </view>
+
+  <view class="radar-section card" wx:if="{{role}}">
+    <view class="section-title">能力图谱</view>
+    <canvas type="2d" id="radarCanvas" class="radar-canvas"></canvas>
+  </view>
+
+  <view class="detail-section card" wx:if="{{role}}">
+    <view class="section-title">核心能力值</view>
+    <view class="ability-bar-item" wx:for="{{abilityList}}" wx:key="key">
+      <view class="ability-label">{{item.label}}</view>
+      <view class="ability-bar-bg">
+        <view class="ability-bar-fill" style="width: {{item.value}}%; background-color: {{role.color || '#e2b968'}}"></view>
+      </view>
+      <view class="ability-value">{{item.value}}</view>
+    </view>
+  </view>
+
+  <view class="guide-section card" wx:if="{{role}}">
+    <view class="section-title">职场生存指南</view>
+    <view class="guide-item" wx:for="{{role.survivalGuide}}" wx:key="index">
+      <view class="guide-number" style="background-color: {{role.color || '#e2b968'}}">{{index + 1}}</view>
+      <view class="guide-text">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="detail-section card" wx:if="{{role}}">
+    <view class="section-title">天命解读</view>
+    <view class="interpretation-block">
+      <view class="interp-item">
+        <view class="interp-label">古法渊源</view>
+        <view class="interp-desc">{{role.ancientRef}}</view>
+      </view>
+      <view class="interp-item">
+        <view class="interp-label">现代映射</view>
+        <view class="interp-desc">{{role.modernRef}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-footer" wx:if="{{role}}">
+    <view class="btn-secondary" bindtap="goBack">返回结果</view>
+  </view>
+
+  <view class="error-state" wx:if="{{!role}}">
+    <view class="error-icon">!</view>
+    <view class="error-text">未找到角色信息</view>
+    <view class="error-hint">请先完成测评</view>
+    <view class="btn-secondary" bindtap="goBack">返回</view>
+  </view>
+</scroll-view>

@@ -1,0 +1,11 @@
+.toolbox-container { padding-top: 20rpx; }
+.page-title { font-size: 48rpx; color: #e2b968; font-family: Georgia, serif; text-align: center; font-weight: bold; margin-bottom: 8rpx; }
+.page-subtitle { font-size: 26rpx; color: #8e8e93; text-align: center; margin-bottom: 40rpx; }
+.tool-grid { display: flex; flex-wrap: wrap; gap: 24rpx; }
+.tool-card { width: calc(50% - 12rpx); text-align: center; padding: 36rpx 20rpx !important; box-sizing: border-box; }
+.tool-card:active { opacity: 0.8; }
+.tool-icon { font-size: 72rpx; margin-bottom: 16rpx; }
+.tool-name { font-size: 30rpx; color: #e2b968; font-weight: bold; margin-bottom: 8rpx; }
+.tool-desc { font-size: 24rpx; color: #8e8e93; }
+.tool-rating { margin-top: 12rpx; }
+.star { color: #e2b968; font-size: 24rpx; }

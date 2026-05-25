@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/assessment/index",
+    "pages/result/index",
+    "pages/result/detail",
+    "pages/toolbox/index",
+    "pages/toolbox/almanac",
+    "pages/toolbox/bossWeather",
+    "pages/toolbox/fortune",
+    "pages/ai/chat"
+  ],
+  "window": {
+    "backgroundColor": "#1a1a2e",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#16213e",
+    "navigationBarTitleText": "职场天命",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#8e8e93",
+    "selectedColor": "#e2b968",
+    "backgroundColor": "#16213e",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "天命",
+        "iconPath": "images/tab/destiny.png",
+        "selectedIconPath": "images/tab/destiny-active.png"
+      },
+      {
+        "pagePath": "pages/toolbox/index",
+        "text": "工具箱",
+        "iconPath": "images/tab/toolbox.png",
+        "selectedIconPath": "images/tab/toolbox-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}
